@@ -62,12 +62,13 @@ document.addEventListener("DOMContentLoaded", () => {
         stagger: 0.07,
         clearProps: "transform,opacity"
       })
-      .fromTo(
-        "#heroFrame",
-        { clipPath: "inset(100% 0% 0% 0%)" },
-        { clipPath: "inset(0% 0% 0% 0%)", duration: 0.95, ease: "power4.out", clearProps: "clipPath" },
-        "-=0.55"
-      );
+      .from("#heroFrame", {
+        y: 16,
+        opacity: 0,
+        duration: 0.75,
+        ease: "power3.out",
+        clearProps: "transform,opacity"
+      }, "-=0.5");
 
     // Staggered hairline grid cards on scroll
     gsap.from(".srv-card", {
@@ -150,14 +151,72 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
-  // 3. Services Category Filtering
+  // 3. Services Category Filtering + Synchronized 3D Specialty Explorer
   // ------------------------------------------------------------------------
   const filterButtons = document.querySelectorAll(".filter-bar .chip");
   const serviceCards = document.querySelectorAll(".srv-card");
+  const srv3dViewer = document.getElementById("srv3dViewer");
+  const srv3dTag = document.getElementById("srv3dTag");
+  const srv3dTitle = document.getElementById("srv3dTitle");
+  const srv3dDesc = document.getElementById("srv3dDesc");
+  const srv3dBtns = document.querySelectorAll(".srv-3d-btn");
+
+  const specialtyModels = {
+    all: {
+      src: "assets/models/teeth.glb",
+      tag: "3D ANATOMY · FULL DENTAL ARCH",
+      title: "Full Mouth Rehabilitation & Occlusion",
+      desc: "Rotate the 3D anatomical arch to inspect how prosthodontic crowns, implants, and restorative dentistry align for balanced bite force."
+    },
+    implants: {
+      src: "assets/models/mandible-jaw.glb",
+      tag: "3D ANATOMY · MANDIBLE & IMPLANTS",
+      title: "3D Guided Implants & Jaw Prosthetics",
+      desc: "Inspect mandibular bone architecture used to plan titanium dental implants, implant-supported overdentures, and fixed bridges."
+    },
+    aesthetic: {
+      src: "assets/models/tooth-sculpted.glb",
+      tag: "3D ANATOMY · CERAMIC CROWN",
+      title: "Digital Smile Design & All-Ceramic Veneers",
+      desc: "Explore sculpted enamel morphology crafted for custom porcelain laminates and natural light-transmitting zirconia crowns."
+    },
+    endodontics: {
+      src: "assets/models/molar-rct.glb",
+      tag: "3D ANATOMY · MOLAR ROOT CANALS",
+      title: "Painless Single-Sitting Root Canal (RCT)",
+      desc: "Examine multi-root maxillary molar canal anatomy treated with torque-controlled rotary endodontics and apex location."
+    },
+    specialized: {
+      src: "assets/models/canine-aesthetic.glb",
+      tag: "3D ANATOMY · CANINE & OCCLUSION",
+      title: "TMJ Gnathology & Pediatric Care",
+      desc: "Canine guidance plays a key role in TMJ jaw balance, bruxism splint therapy, and preventive pediatric bite development."
+    }
+  };
+
+  function setService3dModel(key) {
+    const info = specialtyModels[key] || specialtyModels.all;
+    if (srv3dViewer && srv3dViewer.getAttribute("src") !== info.src) {
+      srv3dViewer.setAttribute("src", info.src);
+    }
+    if (srv3dTag) srv3dTag.textContent = info.tag;
+    if (srv3dTitle) srv3dTitle.textContent = info.title;
+    if (srv3dDesc) srv3dDesc.textContent = info.desc;
+    srv3dBtns.forEach((b) => {
+      b.setAttribute("data-on", b.getAttribute("data-model") === key ? "1" : "0");
+    });
+  }
+
+  srv3dBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-model") || "all";
+      setService3dModel(key);
+    });
+  });
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const target = btn.getAttribute("data-filter");
+      const target = btn.getAttribute("data-filter") || "all";
 
       filterButtons.forEach((b) => b.setAttribute("data-on", "0"));
       btn.setAttribute("data-on", "1");
@@ -170,6 +229,8 @@ document.addEventListener("DOMContentLoaded", () => {
           card.classList.add("is-hidden");
         }
       });
+
+      setService3dModel(target);
     });
   });
 
@@ -187,7 +248,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------------------
-  // 4. Equipment Interactive Showcase (Dark Contrast Band)
+  // 4. Equipment Interactive Showcase (3D Target + Clinic Photo Toggle)
   // ------------------------------------------------------------------------
   const equipmentData = [
     {
@@ -195,37 +256,59 @@ document.addEventListener("DOMContentLoaded", () => {
       desc: "Instant high-definition chairside radiography reduces radiation exposure by up to 80% compared to conventional film while allowing Dr. Nagargoje to measure root morphology and bone volume in real time.",
       spec1: "Instant Chairside Diagnosis",
       spec2: "80% Lower Radiation",
-      img: "https://images.unsplash.com/photo-1770321119162-05c18fbcfdb9?auto=format&fit=crop&w=1100&q=85"
+      img: "https://images.unsplash.com/photo-1770321119162-05c18fbcfdb9?auto=format&fit=crop&w=1100&q=85",
+      model: "assets/models/mandible-jaw.glb"
     },
     {
       title: "Torque-Controlled Rotary & Apex Locator",
       desc: "Automated endodontic handpieces paired with electronic apex locators clean and shape root canals smoothly in a single sitting, minimizing post-operative sensitivity.",
       spec1: "Single-Sitting RCT Ready",
       spec2: "0.1mm Apex Precision",
-      img: "https://images.unsplash.com/photo-1609918438269-9a4c5f8fe3a4?auto=format&fit=crop&w=1100&q=85"
+      img: "https://images.unsplash.com/photo-1609918438269-9a4c5f8fe3a4?auto=format&fit=crop&w=1100&q=85",
+      model: "assets/models/molar-rct.glb"
     },
     {
       title: "Surgical Physiodispenser & Torque Unit",
       desc: "Microprocessor-controlled implant motor with sterile saline irrigation ensures atraumatic osteotomy preparation and calibrated primary implant stability.",
       spec1: "Calibrated 5–70 Ncm Torque",
       spec2: "Thermal-Safe Osteotomy",
-      img: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1100&q=85"
+      img: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1100&q=85",
+      model: "assets/models/teeth.glb"
     },
     {
       title: "Class-B Vacuum Autoclave Suite",
       desc: "Hospital-grade fractionated pre-vacuum sterilization eliminates air pockets inside hollow handpieces, followed by UV-sealed individual pouch storage.",
       spec1: "134°C Vacuum Cycle",
       spec2: "100% Sealed Asepsis",
-      img: "https://images.unsplash.com/photo-1663755489920-5e09f66d011a?auto=format&fit=crop&w=1100&q=85"
+      img: "https://images.unsplash.com/photo-1663755489920-5e09f66d011a?auto=format&fit=crop&w=1100&q=85",
+      model: "assets/models/tooth-sculpted.glb"
     }
   ];
 
   const equipBtns = document.querySelectorAll(".equip-item");
   const equipImg = document.getElementById("equipImg");
+  const equip3dViewer = document.getElementById("equip3dViewer");
+  const equipModeBtns = document.querySelectorAll(".equip-mode-btn");
   const equipTitle = document.getElementById("equipTitle");
   const equipDesc = document.getElementById("equipDesc");
   const equipSpec1 = document.getElementById("equipSpec1");
   const equipSpec2 = document.getElementById("equipSpec2");
+
+  equipModeBtns.forEach((mBtn) => {
+    mBtn.addEventListener("click", () => {
+      const mode = mBtn.getAttribute("data-mode");
+      equipModeBtns.forEach((b) => b.setAttribute("data-on", b === mBtn ? "1" : "0"));
+      if (equip3dViewer && equipImg) {
+        if (mode === "3d") {
+          equip3dViewer.style.display = "block";
+          equipImg.style.display = "none";
+        } else {
+          equip3dViewer.style.display = "none";
+          equipImg.style.display = "block";
+        }
+      }
+    });
+  });
 
   equipBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -240,6 +323,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (equipDesc) equipDesc.textContent = item.desc;
       if (equipSpec1) equipSpec1.textContent = item.spec1;
       if (equipSpec2) equipSpec2.textContent = item.spec2;
+      if (equip3dViewer && item.model) {
+        equip3dViewer.setAttribute("src", item.model);
+      }
       if (equipImg) {
         equipImg.style.opacity = "0.2";
         equipImg.src = item.img;

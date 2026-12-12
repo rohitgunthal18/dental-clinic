@@ -176,6 +176,41 @@
           <button class="chip" type="button" data-filter="specialized" data-on="0">TMJ &amp; Pediatric</button>
         </div>
 
+        <!-- 3D Interactive Specialty Anatomy Explorer -->
+        <div class="srv-3d-panel" id="srv3dPanel">
+          <div class="srv-3d-canvas-wrap">
+            <span class="hero-frame-tag tnum" id="srv3dTag">3D ANATOMY · FULL DENTAL ARCH</span>
+            <model-viewer
+              id="srv3dViewer"
+              class="srv-3d-viewer"
+              src="assets/models/teeth.glb"
+              alt="Interactive 3D dental anatomy matched to specialty"
+              camera-controls
+              auto-rotate
+              auto-rotate-delay="0"
+              rotation-per-second="18deg"
+              shadow-intensity="0.7"
+              exposure="1.08"
+              touch-action="pan-y"
+              interaction-prompt="none"
+            ></model-viewer>
+          </div>
+          <div class="srv-3d-info">
+            <span class="kick">Interactive 3D Model</span>
+            <h3 id="srv3dTitle">Full Mouth Rehabilitation &amp; Occlusion</h3>
+            <p id="srv3dDesc">
+              Rotate the 3D anatomical arch to inspect how prosthodontic crowns, implants, and restorative dentistry align for balanced bite force.
+            </p>
+            <div class="srv-3d-switcher" role="group" aria-label="Select 3D Dental Model">
+              <button type="button" class="chip srv-3d-btn" data-model="all" data-on="1">Full Arch</button>
+              <button type="button" class="chip srv-3d-btn" data-model="implants" data-on="0">Mandible / Implants</button>
+              <button type="button" class="chip srv-3d-btn" data-model="aesthetic" data-on="0">Sculpted Crown</button>
+              <button type="button" class="chip srv-3d-btn" data-model="endodontics" data-on="0">Root Canal Molar</button>
+              <button type="button" class="chip srv-3d-btn" data-model="specialized" data-on="0">Canine / Bite</button>
+            </div>
+          </div>
+        </div>
+
         <div class="pkgrid" id="servicesGrid">
           <!-- 01 -->
           <article class="srv-card" data-category="implants">
@@ -374,10 +409,29 @@
 
           <div class="equip-stage" id="equipStage">
             <div class="equip-photo">
+              <span class="equip-mode-bar" role="group" aria-label="Equipment Stage View Mode">
+                <button type="button" class="chip equip-mode-btn" data-mode="3d" data-on="1">3D Target</button>
+                <button type="button" class="chip equip-mode-btn" data-mode="photo" data-on="0">Clinic Photo</button>
+              </span>
+              <model-viewer
+                id="equip3dViewer"
+                class="equip-3d-viewer"
+                src="assets/models/mandible-jaw.glb"
+                alt="Interactive 3D diagnostic target for dental equipment"
+                camera-controls
+                auto-rotate
+                auto-rotate-delay="0"
+                rotation-per-second="20deg"
+                shadow-intensity="0.6"
+                exposure="1.15"
+                touch-action="pan-y"
+                interaction-prompt="none"
+              ></model-viewer>
               <img
                 id="equipImg"
                 src="https://images.unsplash.com/photo-1770321119162-05c18fbcfdb9?auto=format&fit=crop&w=1100&q=85"
                 alt="Digital RVG and 3D implant planning station"
+                style="display: none;"
               />
             </div>
             <div class="equip-details">
@@ -418,9 +472,27 @@
 
         <div class="appt-layout">
           <aside class="doctor-card">
-            <span class="doctor-badge">Lead Prosthodontist &amp; Implantologist</span>
-            <h3>Dr. Yogesh Nagargoje</h3>
-            <p class="doctor-cred">BDS (MUHS, Nashik) · MDS (RUHS, Jaipur) · PhD Scholar</p>
+            <div class="doctor-card-head">
+              <div>
+                <span class="doctor-badge">Lead Prosthodontist &amp; Implantologist</span>
+                <h3>Dr. Yogesh Nagargoje</h3>
+                <p class="doctor-cred">BDS (MUHS, Nashik) · MDS (RUHS, Jaipur) · PhD Scholar</p>
+              </div>
+              <div class="doctor-3d-badge" aria-label="Interactive 3D Tooth Accent">
+                <model-viewer
+                  src="assets/models/tooth-sculpted.glb"
+                  alt="3D sculpted ceramic tooth model"
+                  camera-controls
+                  auto-rotate
+                  auto-rotate-delay="0"
+                  rotation-per-second="24deg"
+                  shadow-intensity="0.5"
+                  exposure="1.1"
+                  touch-action="pan-y"
+                  interaction-prompt="none"
+                ></model-viewer>
+              </div>
+            </div>
             <p class="doctor-bio">
               Specializing in Oral &amp; Maxillofacial Prosthodontics, Dental Implants, and Full Mouth Rehabilitation, Dr. Nagargoje is known by patients across Latur for calm, unhurried explanations and painless clinical execution.
             </p>
@@ -816,7 +888,8 @@
     </div>
   </div>
 
-  <!-- GSAP & ScrollTrigger for After-Effects-style choreography -->
+  <!-- Google Model-Viewer (Zero branding, local GLB) & GSAP -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="app.js"></script>
